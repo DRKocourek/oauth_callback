@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h1>Redirecting...</h1>
+        <script>
+            let server_url;
+            async function getURL() {
+                const res = await fetch("https://loadbalancer.drkocourek.workers.dev");
+                if(res.status === 503) {
+                    console.error("All available servers overloaded (running at full capacity)! Please try again later");
+                } else if(res.status === 500) {
+                    console.error("All servers are unreachable, please try again later!");
+                } else {
+                    server_url = await res.json();
+                }
+                await redirect();
+            }
+            async function redirect() {
+                window.location.href =
+                    server_url + "/api/auth/discord/callback" +
+                    window.location.search +
+                    window.location.hash;
+                }
+        </script>
+    </body>
+</html>
